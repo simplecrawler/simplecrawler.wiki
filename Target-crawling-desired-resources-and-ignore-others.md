@@ -2,14 +2,14 @@ This is present in a crawler feature that unfortunately I completely forgot to d
 
 Here's an example of the feature (fetch conditions) in use.
 
-crawler.addFetchCondition(function(parsedURL) {
-    if (parsedURL.path.match(/\.(css|jpg|pdf|docx|js|png|ico)/i)) {
-        console.log("KILLED!",parsedURL.path);
-        return false;
-    }
+`crawler.addFetchCondition(function(parsedURL) {`
+    `if (parsedURL.path.match(/\.(css|jpg|pdf|docx|js|png|ico)/i)) {`
+        `console.log("KILLED!",parsedURL.path);`
+        `return false;`
+    `}`
 
-    return true;
-});
+    `return true;`
+`});`
 Fundamentally, you give one or a number of functions to the crawler, which it evaluates against every URL it discovers. If even one of those functions returns false, the resource is not fetched.
 
 In this case, if the URL path contains (at any point) a file extension indicating a CSS file, JPEG, PDF, DOCX, etc. - the resource will be abandoned.
